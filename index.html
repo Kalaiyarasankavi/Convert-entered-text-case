@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text Case Converter</title>
+  <style>
+  body {
+  background-color: #f9f9f9;
+  padding: 20px;
+}
+
+h2, h3 {
+  color: rgb(97, 97, 231);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  border: 2px solid gray;
+  border-radius: 5px;
+}
+
+p {
+  background-color: white;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+  </style>
+</head>
+<body>
+  <h2>Enter Text:</h2>
+  <input type="text" id="inputText" placeholder="Type something..." />
+
+  <h3>Uppercase:</h3>
+  <p id="upperText"></p>
+
+  <h3>Lowercase:</h3>
+  <p id="lowerText"></p>
+
+  <h3>Title Case:</h3>
+  <p id="titleText"></p>
+
+  <script>
+    const input = document.getElementById('inputText');
+    const upper = document.getElementById('upperText');
+    const lower = document.getElementById('lowerText');
+    const title = document.getElementById('titleText');
+
+    input.addEventListener('input', () => {
+      const text = input.value;
+      upper.textContent = text.toUpperCase();
+      lower.textContent = text.toLowerCase();
+      title.textContent = toTitleCase(text);
+    });
+
+    function toTitleCase(str) {
+      return str
+        .toLowerCase()
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+  </script>
+</body>
+</html>
